@@ -66,16 +66,18 @@ background: linear-gradient(180deg, #f3f4f6 0%, #e5e7eb 100%);
   height:3.5em;
   text-align:center;
   /* background:#0f1526; */
-  border:1px solid var(--stroke);
+  /* border:1px solid var(--stroke); */
   padding:12px 14px;
   border-radius:8px;
   color:var(--stroke);
   font-weight: 500;
   font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   cursor:pointer;
+  outline: none;
+  border: none;
   transition: transform .06s ease, background .2s ease, border-color .2s;
 }
-.nav-link:hover{ background:#131c33; border-color:#263043; }
+.nav-link:hover{ background:var(--accent) ; border-color:#263043; }
 .nav-link.active{ outline:2px solid var(--accent); border-color:transparent; }
 .sidebar-footer{ margin-top:auto; color:var(--muted); }
 
@@ -166,8 +168,8 @@ thead th{
   position:sticky; 
   top:0; 
   z-index:1;
-  background:#0c1427;
-  border-bottom:1px solid var(--stroke);
+  /* background:#0c1427; */
+  /* border-bottom:1px solid var(--stroke); */
   text-align:left; 
   font-weight:600; 
   padding:12px 14px; 
@@ -181,7 +183,7 @@ tbody td{
   font-size:14px; 
   vertical-align:middle;
 }
-tr:hover td{ background:#0d172b; }
+/* tr:hover td{ background:#0d172b; } */
 .cell-item{ display:flex; align-items:center; gap:12px; }
 .thumb{
   width:42px; 
