@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">🛍️</div>
+        <div class="brand-name">Cut Laboratory</div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-target="dashboard">Dashboard</button>
+        <button class="nav-link" data-target="users">Users</button>
+        <button class="nav-link" data-target="products">Products</button>
+        <button class="nav-link" data-target="orders">Orders</button>
+        <button class="nav-link" data-target="staff">Staff</button>
+        <button class="nav-link" data-target="drivers">Drivers</button>
+
+      </nav>
+      <div class="sidebar-footer">
+        <small>Admin Panel</small>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+        
+        <div class="topbar-right">
+          
+          <div class="user-chip">
+            <span class="avatar">A</span>
+            <span class="username">Admin</span>
+          </div>
+          
+        </div>
+      </header>
+
+      <!-- Content -->
+      <section class="content">
+        <!-- Dashboard -->
+        <div class="view" id="view-dashboard">
+          <div class="cards">
+            <div class="card stat">
+              <div class="stat-label">Total Revenue</div>
+              <div class="stat-value" id="stat-revenue">-</div>
+            </div>
+            <div class="card stat">
+              <div class="stat-label">Orders</div>
+              <div class="stat-value" id="stat-orders">0</div>
+            </div>
+            <div class="card stat">
+              <div class="stat-label">Products</div>
+              <div class="stat-value" id="stat-products">0</div>
+            </div>
+            <div class="card stat">
+              <div class="stat-label">Customers</div>
+              <div class="stat-value" id="stat-customers">0</div>
+            </div>
+          </div>
+          <br>
+            <!-- Sales chart card -->
+            <div class="card" id="sales-card">
+              <h3>Product Sales</h3>
+              <p class="stat-label">Total Earnings of the Month</p>
+              <div id="sales-chart" style="height:260px; margin-top:12px;"></div>
+            </div>
+
+           
+            
+          
+        </div>
+
+        <!-- Customers -->
+        <div class="view hidden" id="view-customers">
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table id="customers-table">
+                <thead>
+                  <tr>
+                    <th data-sort="id">ID</th>
+                    <th data-sort="name">Name</th>
+                    <th data-sort="email">Email</th>
+                    <th data-sort="orders">Orders</th>
+                    <th>Action</th>
+                    
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <div class="empty-state hidden" id="customers-empty">No customers found.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products -->
+        <div class="view hidden" id="view-products">
+          <div class="toolbar">
+            <div class="actions">
+              <button class="btn" id="add-product" onclick="showAddModal()">+ Add Product</button>
+              
+                <button class="btn-action update" onclick="showUpdateModal()" title="Update">Update Qty</button>
+
+        
+
+            </div>
+          </div>
+          <button class=" " onclick="showPriceUpdateModal()">Update Price</button>
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table id="products-table">
+                <thead>
+                  <tr>
+                    <th>
+                      Image
+                    </th>
+                    <th>Id</th>
+                    <th>Item</th>
+                    <th data-sort="price">Price</th>
+                    <th data-sort="stock">Stock</th>
+                    <th data-sort="category">Category</th>
+                    <th data-sort="brand">Brand</th>
+                    <th>Actions</th>
+                    
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <div class="empty-state hidden" id="products-empty">No products found.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Product</h3>
+        <button class="icon-btn" id="modal-close" aria-label="Close" onclick="closeModal('modal-backdrop')">✕</button>
+      </div>
+      <form id="product-form" class="modal-body" action="adminProcess/operationProduct.php" method="POST">
+        <div class="grid-2">
+          <div class="field">
+            <label>Name</label>
+            <input type="text" id="pname" name="pname" placeholder="Product name" required />
+          </div>
+
+          <div class="field">
+            <label>Brand</label>
+            <input type="text" id="pname" name="brand" placeholder="Product name" required />
+          </div>
+
+          <div class="field">
+            <label>Category</label>
+            <input type="text" id="f-category" name="category" placeholder="Category" required />
+          </div>
+
+          <div class="field">
+            <label>Price (NPR)</label>
+            <input type="text" id="f-price" min="0" step="0.01" name="price" required />
+          </div>
+
+          <div class="field">
+            <label>Weight (grams)</label>
+            <input type="text" id="f-price" min="0" step="0.01" name="weight" required />
+          </div>
+
+          <div class="field">
+            <label>Stock</label>
+            <input type="number" id="f-stock" name="stock" min="0" step="1" required />
+          </div>
+          
+          <div class="field">
+            <label>Image URL</label>
+            <input type="text" id="f-image" name="url" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn subtle" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn" id="modal-save" name="add">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+    <div class="modal-backdrop hidden" id="qty-update" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Update Quantity</h3>
+        <button class="icon-btn" onclick="closeModal('qty-update')" aria-label="Close">✕</button>
+      </div>
+      <form id="update-form" class="modal-body" method="POST" action="adminProcess/operationProduct.php">
+        <div class="field">
+          <label>Product ID</label>
+          <input type="number" name="id" id="update-product-id" placeholder="Product ID" required />
+        </div>
+        <div class="field">
+          <label>New Quantity</label>
+          <input type="number" name="qty" min="0" step="1" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn subtle" onclick="closeModal('qty-update')">Cancel</button>
+          <button type="submit" class="btn" name="update">Update</button>
+        </div>
+          
+      </form>
+    </div>
+    <div class="modal-backdrop hidden" id="price-update" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Update Price</h3>
+        <button class="icon-btn" onclick="closeModal('price-update')" aria-label="Close">✕</button>
+      </div>
+      <form id="update-form" class="modal-body" method="POST" action="adminProcess/operationProduct.php">
+        <div class="field">
+          <label>Product ID</label>
+          <input type="number" name="id" id="update-product-id" placeholder="Product ID" required />
+        </div>
+        <div class="field">
+          <label>New Price</label>
+          <input type="number" name="price" min="0" step="0.01" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn subtle" onclick="closeModal('price-update')">Cancel</button>
+          <button type="submit" class="btn" name="update">Update</button>
+        </div>
+          
+      </form>
+    </div>
+
+
+        
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- <script src="app.js"></script>
+  <script src="products.js"></script>
+  <script src="customer.js"></script> -->
+  <!-- dummy data for development/testing -->
+  <script src="dummy-data.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>
